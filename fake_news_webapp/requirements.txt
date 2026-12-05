@@ -1,0 +1,13 @@
+fastapi==0.115.12
+starlette==0.46.2
+uvicorn[standard]>=0.34
+sqlalchemy>=2.0
+python-dotenv>=1.0
+groq>=0.13
+requests>=2.32
+beautifulsoup4>=4.12
+lxml>=5.3
+httpx>=0.28
+joblib>=1.4
+scikit-learn==1.8.0
+nltk>=3.9

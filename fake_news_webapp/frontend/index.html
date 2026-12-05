@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fake News Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#dashboard"><span class="brand-mark">F</span><span>Fake News Detector</span></a>
+    <nav>
+      <button class="nav-item active" data-view="dashboard"><span>⌂</span> Dashboard</button>
+      <button class="nav-item" data-view="analyzer"><span>◉</span> News Analyzer</button>
+      <button class="nav-item" data-view="history"><span>↻</span> Analysis History</button>
+    </nav>
+    <div class="sidebar-status"><span class="status-dot"></span><div><b>System Ready</b><small>ML model loaded</small></div></div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <button id="menuButton" class="menu-button">☰</button>
+      <div><p class="eyebrow">Intelligence workspace</p><h1 id="pageTitle">Dashboard</h1></div>
+      <button id="quickAnalyze" class="primary small">+ Analyze News</button>
+    </header>
+
+    <section id="dashboard" class="view active">
+      <div class="hero-card">
+        <div><p class="eyebrow">AI-powered verification</p><h2>Know what to trust.</h2><p>Combine machine learning with contextual AI analysis and external fact-check records.</p></div>
+        <button class="primary" data-go="analyzer">Analyze an article <span>→</span></button>
+      </div>
+      <div class="metrics">
+        <article><div class="metric-icon blue">Σ</div><div><p>Total analyzed</p><h3 id="totalCount">0</h3></div></article>
+        <article><div class="metric-icon green">✓</div><div><p>REAL predictions</p><h3 id="realCount">0</h3></div></article>
+        <article><div class="metric-icon red">!</div><div><p>FAKE predictions</p><h3 id="fakeCount">0</h3></div></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="panel"><div class="panel-head"><div><p class="eyebrow">Latest activity</p><h3>Recent analyses</h3></div><button class="text-button" data-go="history">View all</button></div><div id="recentList" class="recent-list"></div></article>
+        <article class="panel quick-card"><p class="eyebrow">Quick check</p><h3>Paste a headline or article link</h3><p>Get an ML prediction and supplementary AI context in seconds.</p><button class="secondary" data-go="analyzer">Open analyzer</button></article>
+      </div>
+    </section>
+
+    <section id="analyzer" class="view">
+      <div class="analyzer-layout">
+        <article class="panel form-panel">
+          <div class="panel-head"><div><p class="eyebrow">Content input</p><h3>News Analyzer</h3></div></div>
+          <label>Headline <span>Optional</span><input id="headlineInput" maxlength="500" placeholder="Enter the article headline"></label>
+          <label>Article text <span id="textCount">0 / 100000</span><textarea id="textInput" maxlength="100000" rows="10" placeholder="Paste the complete news article or claims here..."></textarea></label>
+          <label>News URL <span>Optional</span><input id="urlInput" maxlength="2048" placeholder="https://example.com/article"></label>
+          <p id="formError" class="form-error"></p>
+          <div class="form-actions"><button id="clearButton" class="secondary">Clear</button><button id="analyzeButton" class="primary">Analyze article <span>→</span></button></div>
+        </article>
+        <article class="panel result-panel" id="resultPanel">
+          <div id="emptyResult" class="empty-result"><div class="pulse-icon">◎</div><h3>Ready for analysis</h3><p>Your prediction and verification context will appear here.</p></div>
+          <div id="loadingResult" class="empty-result hidden"><div class="spinner"></div><h3>Analyzing article</h3><p>Running the ML model and checking available evidence...</p></div>
+          <div id="resultContent" class="hidden">
+            <div class="result-heading"><div><p class="eyebrow">ML prediction</p><h2 id="predictionLabel">REAL</h2></div><div class="confidence-ring" id="confidenceRing"><strong id="confidenceValue">—</strong><span>confidence</span></div></div>
+            <div class="assessment-row"><span>AI assessment</span><strong id="aiAssessment">Unverified</strong></div>
+            <p class="model-note" id="modelNote"></p>
+            <div class="result-section"><h3>AI analysis</h3><p id="groqExplanation"></p></div>
+            <div class="result-columns"><div class="result-section"><h3>Suspicious claims</h3><ul id="suspiciousList"></ul></div><div class="result-section"><h3>Misleading language</h3><ul id="misleadingList"></ul></div></div>
+            <div class="result-section"><h3>Missing evidence</h3><ul id="missingList"></ul></div>
+            <div class="verification-box"><div><p class="eyebrow">Fact verification</p><h3 id="verificationStatus"></h3></div><div id="sourceList" class="source-list"></div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="history" class="view">
+      <article class="panel history-panel"><div class="panel-head"><div><p class="eyebrow">Saved records</p><h3>Analysis History</h3></div><button id="refreshHistory" class="secondary small">Refresh</button></div><div id="historyList" class="history-list"></div></article>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="/script.js"></script>
+</body>
+</html>
